@@ -329,6 +329,7 @@
     <button class="tab" data-panel="panel-tactics" type="button">🧩 状況別プラン (9案)</button>
     <button class="tab" data-panel="panel-maps" type="button">🗺️ マップ別プラン (13面)</button>
     <button class="tab" data-panel="panel-compete" type="button">🎮 フルパコンペ編成</button>
+    <button class="tab" data-panel="panel-pro" type="button">🏆 大会編成評価</button>
     <button class="tab" data-panel="panel-custom" type="button">🛠️ 編成シミュレーター</button>
   </nav>
 
@@ -338,6 +339,7 @@
     <section class="panel" id="panel-tactics"></section>
     <section class="panel" id="panel-maps"></section>
     <section class="panel" id="panel-compete"></section>
+    <section class="panel" id="panel-pro"></section>
     <section class="panel" id="panel-custom"></section>
   </main>
 
@@ -418,7 +420,7 @@ var MEMBERS = [
     ["raze","本人の練習希望。まずはコンペ／スクリムで試す育成枠"],
     ["omen","本人の練習希望。まだ本命モクにはせず、コンペ／スクリムで試す育成枠"]],
   good:"得意・希望はデュエ（本人アンケート）。セカンドエントリー（ウェイレイ）と索敵イニシ（ソーヴァ）の両対応が持ち味で、得意キャラにはキルジョイも挙がっている。キルを取りたいタイプで、「敵を格下と思い込むとエイムが良くなる」のが本人の強み。",
-  policy:"ソーヴァ必須マップ以外はウェイレイで2枚目デュエが最適。ヘイヴンは例外で、絶対にソーヴァを使いたくない（拒絶反応でスカイを選択し、ティルトする）ためウェイレイ固定が基本で、大会寄せのアイソ型も候補（ソーヴァ不可は不変）。センチは苦手（指示なしのラークが苦手）なので、キルジョイが得意でもセンチ起用は基本避け、使うなら指示と守り位置を固定する。フラッシュキャラは使いたくないと明言しているため、フェニックス等のフラッシュ持ちは候補に入れない。オペは基本苦手なので、余裕で勝っている時以外はオペ役にしない。声かけも苦手なので、コールはIGL主導にして負担をかけない。負けが込むと萎えて何も出来なくなる弱みがあるため、劣勢時は役割を単純化し、自信を持てる声かけでリセットする。HS率は低め（15.6%）なので、精密射撃よりアビリティとトレードで勝つ型に寄せる。"},
+  policy:"ソーヴァ必須マップ以外はウェイレイで2枚目デュエが最適。ヘイヴンは例外で、絶対にソーヴァを使いたくない（拒絶反応でスカイを選択し、ティルトする）ためウェイレイ固定にする。センチは苦手（指示なしのラークが苦手）なので、キルジョイが得意でもセンチ起用は基本避け、使うなら指示と守り位置を固定する。フラッシュキャラは使いたくないと明言しているため、フェニックス等のフラッシュ持ちは候補に入れない。オペは基本苦手なので、余裕で勝っている時以外はオペ役にしない。声かけも苦手なので、コールはIGL主導にして負担をかけない。負けが込むと萎えて何も出来なくなる弱みがあるため、劣勢時は役割を単純化し、自信を持てる声かけでリセットする。HS率は低め（15.6%）なので、精密射撃よりアビリティとトレードで勝つ型に寄せる。"},
  {name:"よねらい", rid:"YoneRai12#YRSY", cur:"ゴールド1", curIcon:"gold1", peak:"ゴールド3", peakIcon:"gold3",
   face:"astra", nickname:"◆ 前に出てキルしたい星のIGL",
   metrics:["50.0%","0.92","198.5","136.0","17.3%","67.1%"],
@@ -827,8 +829,8 @@ var MAPS = [
   policy:"本命構成そのままでOK。ぱりんこ起用ならレイズが刺さるマップ。しゅがーは本人申告で得意マップだが、ぱどるは苦手マップなので、索敵とトレードで支えて単独勝負を減らす。",
   rows:[["まんぼー","hush","jett"],["ぱどる","waylay","iso"],["フェル","fade","sova"],["よねらい","astra",null],["しゅがー","viper","omen"]]},
  {id:"haven", name:"Haven（ヘイヴン）", eval:"センチ入り推奨", evalCls:"eval-Am",
-  policy:"3サイトのためセンチ入り推奨。まんぼー＝ジェット、ぱどる＝ウェイレイ（大会寄せならアイソ）、フェル＝フェイド、よねらい＝アストラ、しゅがー（フレックス／IGL）＝サイファー。ぱどるはヘイヴンでは絶対にソーヴァを使いたくないとのことで、理由は「拒絶反応でスカイを選択し、ティルトするから」。なのでヘイヴンだけはソーヴァ切替をせず、デュエ2枚＋フェイド索敵で回す。大会で見られるアイソ＋ソーヴァ＋ヨル＋オーメン＋サイファー型をBsL向けに置き換えた「ぱどる＝アイソ／フェル＝フェイド／よねらい＝アストラ／しゅがー＝サイファー／まんぼー＝ジェット」も候補で、壁でAロング・Cロングを切り、シールドで入口を取り、ウルトで守備を1人隔離する。フェルは得意マップ（60%）、ぱどる・しゅがーも本人申告で得意マップ。",
-  rows:[["まんぼー","jett","hush"],["ぱどる","waylay","iso"],["フェル","fade","sova"],["よねらい","astra",null],["しゅがー","cypher","viper"]]},
+  policy:"3サイトのためセンチ入り推奨。まんぼー＝ジェット、ぱどる＝ウェイレイ固定、フェル＝フェイド、よねらい＝アストラ、しゅがー（フレックス／IGL）＝サイファー。ぱどるはヘイヴンでは絶対にソーヴァを使いたくないとのことで、理由は「拒絶反応でスカイを選択し、ティルトするから」。なのでヘイヴンだけはソーヴァ切替をせず、デュエ2枚＋フェイド索敵で回す。フェルは得意マップ（60%）、ぱどる・しゅがーも本人申告で得意マップ。",
+  rows:[["まんぼー","jett","hush"],["ぱどる","waylay","fixed"],["フェル","fade","sova"],["よねらい","astra",null],["しゅがー","cypher","viper"]]},
  {id:"ascent", name:"Ascent（アセント）", eval:"センチ入り推奨", evalCls:"eval-Am",
   policy:"しゅがーの全期間勝率39%で、本人申告でも苦手マップ（他にフラクチャー／アイスボックス／サンセット）。センチ（サイファー／ヴァイス）で安定させる。",
   rows:[["まんぼー","jett","hush"],["ぱどる","sova","waylay"],["フェル","fade","sova"],["よねらい","astra",null],["しゅがー","cypher","vyse"]]},
@@ -864,7 +866,7 @@ var MAPS = [
 function renderMaps(){
   document.getElementById("panel-maps").innerHTML =
     '<div class="card"><h2>🗺️ マップ別プラン（13面）</h2>'
-    + '<p class="lead">各マップでまず使う組み合わせと、次点の候補・方針。しゅがーはフレックス／IGLとしてマップに応じてヴァイパー⇔センチネルを切り替えます。よねらいは全マップでアストラ専任で、オーメンなど他のコントローラーへの差し替えはありません。全マップとも、どの役割も2枚以内に収めています。</p></div>'
+    + '<p class="lead">現行マッププールはアビス／バインド／カロード／ヘイヴン／ロータス／サミット／サンセットの7面で、カードに「現行プール」の印を付けています。練習はこの7面を優先し、他はプールに戻った時用です。各マップでまず使う組み合わせと、次点の候補・方針。しゅがーはフレックス／IGLとしてマップに応じてヴァイパー⇔センチネルを切り替えます。よねらいは全マップでアストラ専任で、オーメンなど他のコントローラーへの差し替えはありません。全マップとも、どの役割も2枚以内に収めています。</p></div>'
     + MAPS.map(function(m){
         var slots = m.rows.map(function(r){
           var role = r[0]==="しゅがー" ? "flex" : AG[r[1]].role;
@@ -876,7 +878,9 @@ function renderMaps(){
         return '<div class="card map-card">'
           + '<div class="map-banner"><img src="' + asset('assets/maps/' + m.id + '.jpg') + '" alt="' + m.name + '">'
           + '<div class="cap"><span class="mn">' + m.name + '</span>'
-          + '<span class="pill ' + m.evalCls + '">' + m.eval + '</span></div></div>'
+          + '<span class="pill ' + m.evalCls + '">' + m.eval + '</span>'
+          + (["abyss","bind","corrode","haven","lotus","summit","sunset"].indexOf(m.id)>=0 ? '<span class="pill" style="background:#ff4655;color:#fff">現行プール</span>' : '<span class="pill" style="background:#e5e7eb;color:#667085">プール外</span>')
+          + '</div></div>'
           + '<div class="map-body"><div class="map-lineup">' + slots + '</div>'
           + '<p class="policy">' + m.policy + '</p></div></div>';
       }).join("");
@@ -1158,11 +1162,68 @@ function updateCustom(){
   }).join("");
 }
 
+
+/* ===== 大会編成評価 ===== */
+function proChips(list){
+  return list.map(function(a){
+    return '<span class="pill" style="display:inline-flex;align-items:center;gap:5px;margin:2px"><img src="' + icon(a) + '" alt="" style="width:20px;height:20px;border-radius:6px">' + AG[a].ja + '</span>';
+  }).join("");
+}
+function renderPro(){
+  var rows = [
+   ["ヘイヴン",["neon","phoenix","sova","omen","cypher"],"72試合・勝率53%（2026年VCT最頻出）",
+    [["まんぼー","jett"],["ぱどる","waylay"],["フェル","fade"],["よねらい","astra"],["しゅがー","cypher"]],
+    "入口2枚＋索敵＋モク＋センチという骨格は同じ。ネオン／フェニックスの速度とフラッシュ、ソーヴァ索敵が大会側の強みで、BsLはフェイド索敵とアストラの吸い込みで代替する。ぱどるのソーヴァ不可を守る通常形が本命で、アイソ型は別枠の試行候補。"],
+   ["ロータス",["raze","fade","omen","viper","vyse"],"61試合・勝率53%",
+    [["まんぼー","hush"],["ぱどる","waylay"],["フェル","fade"],["よねらい","astra"],["しゅがー","viper"]],
+    "2コン＋フェイドという核が大会型と一致していて、BsLの本命構成が一番そのまま刺さるマップ。差はレイズの爆発物とヴァイスの守りで、ぱりんこ起用時のレイズ、しゅがーのヴァイス転向が差し替え候補。"],
+   ["バインド",["raze","yoru","fade","brimstone","viper"],"36試合・勝率53%",
+    [["まんぼー","hush"],["ぱどる","iso"],["フェル","fade"],["よねらい","astra"],["しゅがー","viper"]],
+    "ヴァイパー＋フェイドは一致。大会型はレイズ／ヨルのフラッシュと突破力が核で、BsLはフラッシュが薄い分、ぱどるのアイソ（壁・シールド）か、ぱりんこのレイズで入口を作る。ブリムストーンのモクはアストラで代替。"],
+   ["サンセット",["neon","phoenix","sova","omen","cypher"],"27試合・勝率26%（最頻出だが勝率は低い）",
+    [["まんぼー","hush"],["ぱどる","waylay"],["フェル","fade"],["よねらい","astra"],["しゅがー","viper"]],
+    "大会型でも勝率が低く、型が定まっていないマップ。BsLは本命の2コンでミッドを取り、入口の索敵を厚くする。フェル／ぱどるのソーヴァが育てば索敵2枚も選択肢。"],
+   ["アビス",["waylay","yoru","sova","omen","cypher"],"16試合・勝率63%",
+    [["まんぼー","jett"],["ぱどる","sova"],["フェル","fade"],["よねらい","astra"],["しゅがー","cypher"]],
+    "大会型はソーヴァ索敵＋センチが核。BsLはぱどる＝ソーヴァ＋フェル＝フェイドの2イニシで情報量を確保し、しゅがーがサイファーで裏を管理する形が合う。ヨルのフラッシュ不足は索敵の厚さで補う。"],
+   ["カロード",["neon","yoru","fade","omen","viper"],"11試合・勝率55%",
+    [["まんぼー","hush"],["ぱどる","waylay"],["フェル","fade"],["よねらい","astra"],["しゅがー","viper"]],
+    "フェイド＋ヴァイパーの2コン寄りで、本命構成がそのまま使える。大会型のネオン／ヨルの速度には、まんぼー＋ぱどるのデュエ2枚で対抗する。しゅがー・フェルとも得意マップ。"],
+   ["サミット",["neon","fade","omen","chamber","sage"],"20試合・勝率70%",
+    [["まんぼー","hush"],["ぱどる","waylay"],["フェル","fade"],["よねらい","astra"],["しゅがー","viper"]],
+    "フェイド索敵は一致。大会型はチェンバーのオペとセージの守りが核で、BsLはオペ役がみうふう起用時に限られるのが差。まんぼー・しゅがーの得意マップ傾向で押し切りたい。しゅがーのセージ練習枠もここで試せる。"]
+  ];
+  var cards = rows.map(function(r){
+    var lineup = r[3].map(function(x){
+      return '<div class="mslot"><img src="' + icon(x[1]) + '" alt="' + AG[x[1]].ja + '"><div class="pname">' + x[0] + '</div><div class="aname">' + AG[x[1]].ja + '</div></div>';
+    }).join("");
+    return '<div class="card"><h2 style="font-size:20px">' + r[0] + ' <span class="pill" style="background:#ff4655;color:#fff">現行プール</span></h2>'
+      + '<p class="policy"><b>大会の例：</b>' + proChips(r[1]) + '<br>' + r[2] + '</p>'
+      + '<p class="policy"><b>BsLおすすめ：</b></p><div class="map-lineup">' + lineup + '</div>'
+      + '<p class="policy">' + r[4] + '</p></div>';
+  }).join("");
+  document.getElementById("panel-pro").innerHTML =
+    '<div class="card"><h2>🏆 大会編成をもとにした評価</h2>'
+    + '<p class="lead">2026年のVCTで実際に多く使われた編成（VALOPEDIA集計、2026-12-21時点）と、BsLの編成を比べた評価です。現行プールはアビス／バインド／カロード／ヘイヴン／ロータス／サミット／サンセットの7面です。</p>'
+    + '<div class="box box-green"><h3>✅ 大会型と合っている点</h3><ul>'
+    + '<li>2コン（アストラ＋ヴァイパー）はロータス／バインド／カロードの大会型と核が一致している</li>'
+    + '<li>フェイド索敵は多くのマップで大会でも採用されている</li>'
+    + '<li>デュエ2枚で入口を作る形は大会でも主流の骨格</li>'
+    + '<li>ダブルIGLで判断を分担できるのは、型の再現に有利</li></ul></div>'
+    + '<div class="box box-amber"><h3>⚠️ 改善点（優先順）</h3><ul>'
+    + '<li><b>フラッシュ不在：</b>大会型はフェニックス／ヨル／スカイ等で入口を制圧する。BsLはぱどるがフラッシュ不可のため、フェルのフェニックス、みうふうのブリーチ、しゅがーのヨルが供給源になる</li>'
+    + '<li><b>センチ不在の本命：</b>大会型はサイファー／ヴァイス／チェンバーで裏と守りを固める。3サイトと広いマップでは、しゅがーのサイファー／ヴァイス転向を標準にしたい</li>'
+    + '<li><b>オーメン不在：</b>大会のモクの中心はオーメンだが、よねらいはアストラ専任。星の置き場所をマップごとに固定し、全体モクの遅さを吸い込み・スタンの連携で補う</li>'
+    + '<li><b>ソーヴァの使い分け：</b>アビス／サンセットではソーヴァ索敵が大会の核。ぱどる（ヘイヴン以外）とフェルのソーヴァ育成が効く</li>'
+    + '<li><b>オペ役：</b>チェンバー型の守りはみうふう起用時に限られる。レギュラー5人では無理にオペを置かず、索敵と人数で守る</li></ul></div></div>'
+    + cards;
+}
+
 /* ===== タブ切替 ===== */
 var TAB_NAMES = {
   "panel-team":"チーム診断", "panel-members":"選手カルテ",
   "panel-tactics":"状況別プラン", "panel-maps":"マップ別プラン",
-  "panel-compete":"フルパコンペ編成",
+  "panel-compete":"フルパコンペ編成", "panel-pro":"大会編成評価",
   "panel-custom":"編成シミュレーター"
 };
 var activePanel = "panel-team";
@@ -1230,7 +1291,7 @@ renderTeam();
 renderMembers();
 renderTactics();
 renderMaps();
-renderCompete();
+renderCompete(); renderPro();
 renderCustom();
 </script>
 </body>
