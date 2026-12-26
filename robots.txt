@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shugadayo26.github.io/bsl-playbook/sitemap.xml
